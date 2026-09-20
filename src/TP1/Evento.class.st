@@ -41,20 +41,20 @@ Evento >> initialize [
 { #category : #'registro de ubicaciones' }
 Evento >> registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
 	|ubicacion|
-	ubicacion  := Ubicacion new iniciarConTarifa: unaTarifa .
+	ubicacion  := Campo new iniciarConTarifa: unaTarifa .
 	ubicaciones at: unaUbicacion put:ubicacion.
 ]
 
 { #category : #'registro de ubicaciones' }
 Evento >> registrarUbicacionPlateaPreferencial: unaUbicacion tarifa: unaTarifa [
 	|ubicacion|
-	ubicacion := Ubicacion new iniciarConTarifa: unaTarifa.
+	ubicacion := PlateaPreferencial new iniciarConTarifa: unaTarifa.
 	ubicaciones at: unaUbicacion put:ubicacion.
 ]
 
 { #category : #'registro de ubicaciones' }
 Evento >> registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibles: lugaresDisponibles [
 	|ubicacion|
-	ubicacion := Ubicacion new iniciarConTarifa: unaTarifa.
+	ubicacion := VIP new iniciarConTarifa: unaTarifa.
 	ubicaciones at: unaUbicacion put: ubicacion.
 ]
