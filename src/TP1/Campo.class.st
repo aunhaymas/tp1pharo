@@ -8,3 +8,8 @@ Class {
 Campo >> costo [ 
  ^tarifa.
 ]
+
+{ #category : #cost }
+Campo >> reservar [ 
+^self costo.
+]

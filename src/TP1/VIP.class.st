@@ -9,11 +9,21 @@ Class {
 
 { #category : #cost }
 VIP >> costo [
-	^tarifa /  lugaresDisponibles .
+	| costo |
+	costo :=tarifa /  lugaresDisponibles .
+	^costo.
 ]
 
 { #category : #intialization }
 VIP >> iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
 	self iniciarConTarifa: unaTarifa.
 	lugaresDisponibles := cantidadLugares.
+]
+
+{ #category : #cost }
+VIP >> reservar [
+	| costo |
+	costo :=self costo.
+	lugaresDisponibles := lugaresDisponibles -1.
+	^costo.
 ]

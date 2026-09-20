@@ -9,10 +9,15 @@ Class {
 
 { #category : #cost }
 Ubicacion >> costo [
-	self subclassResponsibility.
+ ^self subclassResponsibility.
 ]
 
 { #category : #intialization }
 Ubicacion >> iniciarConTarifa: unaTarifa [
 tarifa :=unaTarifa.
+]
+
+{ #category : #cost }
+Ubicacion >> reservar [
+	^self subclassResponsibility.
 ]

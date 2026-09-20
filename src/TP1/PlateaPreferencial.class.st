@@ -17,3 +17,8 @@ PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
 	self iniciarConTarifa: unaTarifa.
 	numeroUbicacion := (unID last: 2) asNumber.
 ]
+
+{ #category : #cost }
+PlateaPreferencial >> reservar [ 
+^self costo.
+]

@@ -34,6 +34,13 @@ AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: meto
 	^costoAPagar.
 ]
 
+{ #category : #'costo de entrada' }
+AlgoTek >> entradaMasBarataPara: unEvento pagandoCon: metodoDePago [
+	| evento |
+	evento := eventos at: unEvento.
+	^evento entradaMasBarataPagandoCon: metodoDePago.
+]
+
 { #category : #intialization }
 AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 	| evento |

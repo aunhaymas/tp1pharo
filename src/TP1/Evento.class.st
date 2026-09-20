@@ -18,9 +18,22 @@ Evento class >> crearConArtista: unArtista conTarifa: unaTarifa [
 Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| ubicacion costo |
 	ubicacion:= ubicaciones at: unaUbicacion.
-	costo := artista costo + ubicacion costo.
+	costo := artista costo + ubicacion reservar.
 	costo := metodoDePago aplicarDescuento: costo.
 	^costo.
+]
+
+{ #category : #'costo de entrada' }
+Evento >> entradaMasBarataPagandoCon: metodoDePago [ 
+	|costoMinimo|
+	costoMinimo := self costoDeEntradaEnUbicacion:  ubicaciones keys first  pagandoCon: metodoDePago.
+	ubicaciones keysDo: [ :id |
+		|costo|
+		costo :=self costoDeEntradaEnUbicacion: id pagandoCon: metodoDePago.
+		costoMinimo := costoMinimo min: costo.
+		 ].
+	^costoMinimo.
+	
 ]
 
 { #category : #'as yet unclassified' }
