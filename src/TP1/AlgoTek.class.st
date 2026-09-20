@@ -10,6 +10,14 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #'as yet unclassified' }
+AlgoTek class >> registrarEvento: unEvento deArtistaInternacional: unArtista conTarifaArtista: unaTarifa [
+		|newAlgoTek |
+	newAlgoTek := self new iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa .
+	^newAlgoTek.
+
+]
+
 { #category : #'instance creation' }
 AlgoTek class >> registrarEvento: unEvento deArtistaNacional: unArtista conTarifaArtista: unaTarifa [ 
 	|newAlgoTek |
@@ -24,6 +32,15 @@ AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: meto
 	evento := eventos at: unEvento.
 	costoAPagar := evento costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago.
 	^costoAPagar.
+]
+
+{ #category : #intialization }
+AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [ 
+	|evento artista |
+	artista:= ArtistaInternacional new iniciarConNombre: artista conTarifa: unaTarifa.
+	evento:=Evento new iniciarConArtista: unArtista  conTarifa: unaTarifa.
+	eventos at: unEvento put:evento.
+	^self
 ]
 
 { #category : #initialization }
