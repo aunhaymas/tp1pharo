@@ -3,7 +3,6 @@ Class {
 	#superclass : #Object,
 	#instVars : [
 		'artista',
-		'tarifaArtista',
 		'ubicaciones'
 	],
 	#category : #TP1
@@ -20,15 +19,14 @@ Evento class >> crearConArtista: unArtista conTarifa: unaTarifa [
 Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| ubicacion costo |
 	ubicacion:= ubicaciones at: unaUbicacion.
-	costo := tarifaArtista + ubicacion costo.
+	costo := artista costo + ubicacion costo.
 	costo := metodoDePago aplicarDescuento: costo.
 	^costo.
 ]
 
 { #category : #'as yet unclassified' }
 Evento >> iniciarConArtista: unArtista conTarifa: unaTarifa [
-	artista := unArtista.
-	tarifaArtista := unaTarifa.
+	artista := ArtistaNacional new iniciarConNombre: unArtista  conTarifa: unaTarifa.
 	^ self
 ]
 

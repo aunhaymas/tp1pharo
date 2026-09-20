@@ -7,6 +7,11 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #cost }
+PlateaPreferencial >> costo [
+ ^numeroUbicacion * tarifa
+]
+
 { #category : #intialization }
 PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
 	super iniciarConTarifa: unaTarifa.
