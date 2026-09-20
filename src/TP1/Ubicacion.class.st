@@ -9,10 +9,10 @@ Class {
 
 { #category : #cost }
 Ubicacion >> costo [
-	self SubclassResponsibility .
+	self subclassResponsibility.
 ]
 
 { #category : #intialization }
 Ubicacion >> iniciarConTarifa: unaTarifa [
-tarifa :=unaTarifa .
+tarifa :=unaTarifa.
 ]
