@@ -14,6 +14,6 @@ PlateaPreferencial >> costo [
 
 { #category : #intialization }
 PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
-	super iniciarConTarifa: unaTarifa.
+	self iniciarConTarifa: unaTarifa.
 	numeroUbicacion := (unID last: 2) asNumber.
 ]

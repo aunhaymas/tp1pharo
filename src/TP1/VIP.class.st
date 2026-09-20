@@ -14,6 +14,6 @@ VIP >> costo [
 
 { #category : #intialization }
 VIP >> iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
-	super iniciarConTarifa: unaTarifa.
+	self iniciarConTarifa: unaTarifa.
 	lugaresDisponibles := cantidadLugares.
 ]
