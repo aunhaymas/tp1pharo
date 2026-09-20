@@ -23,7 +23,7 @@ AlgoTek class >> registrarEvento: unEvento deArtistaNacional: unArtista conTarif
 	|newAlgoTek |
 	newAlgoTek := self new iniciarConEvento: unEvento conArtistaNacional: unArtista conTarifaArtista: unaTarifa .
 	^newAlgoTek.
-	
+
 ]
 
 { #category : #'costo de entrada' }
@@ -36,8 +36,8 @@ AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: meto
 
 { #category : #intialization }
 AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [ 
-	|evento artista |
-	artista:= ArtistaInternacional new iniciarConNombre: artista conTarifa: unaTarifa.
+	| artista evento |
+	artista:= ArtistaInternacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
 	evento:=Evento new iniciarConArtista: unArtista  conTarifa: unaTarifa.
 	eventos at: unEvento put:evento.
 	^self
