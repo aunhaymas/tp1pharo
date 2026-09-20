@@ -53,6 +53,6 @@ Evento >> registrarUbicacionPlateaPreferencial: unId tarifa: unaTarifa [
 { #category : #'registro de ubicaciones' }
 Evento >> registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibles: lugaresDisponibles [
 	|ubicacion|
-	ubicacion := VIP new iniciarConTarifa: unaTarifa.
+	ubicacion := VIP new iniciarConTarifa: unaTarifa conLugaresDisponibles: lugaresDisponibles.
 	ubicaciones at: unaUbicacion put: ubicacion.
 ]
