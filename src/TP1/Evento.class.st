@@ -1,0 +1,60 @@
+Class {
+	#name : #Evento,
+	#superclass : #Object,
+	#instVars : [
+		'artista',
+		'tarifaArtista',
+		'ubicaciones'
+	],
+	#category : #TP1
+}
+
+{ #category : #'as yet unclassified' }
+Evento class >> crearConArtista: unArtista conTarifa: unaTarifa [
+	^ self new
+		iniciarConArtista: unArtista
+		conTarifa: unaTarifa
+]
+
+{ #category : #'costo de entrada' }
+Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
+	| ubicacion costo |
+	ubicacion:= ubicaciones at: unaUbicacion.
+	costo := tarifaArtista + ubicacion costo.
+	costo := metodoDePago aplicarDescuento: costo.
+	^costo.
+]
+
+{ #category : #'as yet unclassified' }
+Evento >> iniciarConArtista: unArtista conTarifa: unaTarifa [
+	artista := unArtista.
+	tarifaArtista := unaTarifa.
+	^ self
+]
+
+{ #category : #initialization }
+Evento >> initialize [ 
+	super initialize.
+	ubicaciones := Dictionary new.
+]
+
+{ #category : #'registro de ubicaciones' }
+Evento >> registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
+	|ubicacion|
+	ubicacion  := Ubicacion new iniciarConTarifa: unaTarifa .
+	ubicaciones at: unaUbicacion put:ubicacion.
+]
+
+{ #category : #'registro de ubicaciones' }
+Evento >> registrarUbicacionPlateaPreferencial: unaUbicacion tarifa: unaTarifa [
+	|ubicacion|
+	ubicacion := Ubicacion new iniciarConTarifa: unaTarifa.
+	ubicaciones at: unaUbicacion put:ubicacion.
+]
+
+{ #category : #'registro de ubicaciones' }
+Evento >> registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibles: lugaresDisponibles [
+	|ubicacion|
+	ubicacion := Ubicacion new iniciarConTarifa: unaTarifa.
+	ubicaciones at: unaUbicacion put: ubicacion.
+]
