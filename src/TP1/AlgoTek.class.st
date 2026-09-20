@@ -35,21 +35,26 @@ AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: meto
 ]
 
 { #category : #intialization }
-AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [ 
-	| artista evento |
-	artista:= ArtistaInternacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
-	evento:=Evento new iniciarConArtista: unArtista  conTarifa: unaTarifa.
+AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
+	| evento |
+	evento:=Evento new iniciarConArtista: unArtista  .
 	eventos at: unEvento put:evento.
 	^self
 ]
 
+{ #category : #intialization }
+AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [ 
+	| artista |
+	artista:= ArtistaInternacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
+	^ self iniciarConEvento: unEvento  conArtista: artista.
+	
+]
+
 { #category : #initialization }
 AlgoTek >> iniciarConEvento: unEvento conArtistaNacional: unArtista conTarifaArtista: unaTarifa [
-	|evento artista |
+	|artista |
 	artista:= ArtistaNacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
-	evento:=Evento new iniciarConArtista: unArtista  conTarifa: unaTarifa.
-	eventos at: unEvento put:evento.
-	^self
+	^ self iniciarConEvento: unEvento  conArtista: artista.
 ]
 
 { #category : #initialization }

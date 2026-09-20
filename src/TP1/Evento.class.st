@@ -12,7 +12,6 @@ Class {
 Evento class >> crearConArtista: unArtista conTarifa: unaTarifa [
 	^ self new
 		iniciarConArtista: unArtista
-		conTarifa: unaTarifa
 ]
 
 { #category : #'costo de entrada' }
@@ -25,8 +24,8 @@ Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 ]
 
 { #category : #'as yet unclassified' }
-Evento >> iniciarConArtista: unArtista conTarifa: unaTarifa [
-	artista := ArtistaNacional new iniciarConNombre: unArtista  conTarifa: unaTarifa.
+Evento >> iniciarConArtista: unArtista [
+	artista := unArtista.
 	^ self
 ]
 
