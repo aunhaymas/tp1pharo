@@ -3,3 +3,8 @@ Class {
 	#superclass : #Ubicacion,
 	#category : #TP1
 }
+
+{ #category : #cost }
+Campo >> costo [ 
+ ^tarifa.
+]

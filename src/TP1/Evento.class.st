@@ -46,10 +46,10 @@ Evento >> registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
 ]
 
 { #category : #'registro de ubicaciones' }
-Evento >> registrarUbicacionPlateaPreferencial: unaUbicacion tarifa: unaTarifa [
+Evento >> registrarUbicacionPlateaPreferencial: unId tarifa: unaTarifa [
 	|ubicacion|
-	ubicacion := PlateaPreferencial new iniciarConTarifa: unaTarifa.
-	ubicaciones at: unaUbicacion put:ubicacion.
+	ubicacion := PlateaPreferencial new iniciarConTarifa: unaTarifa conIdentificador: unId.
+	ubicaciones at: unId put:ubicacion.
 ]
 
 { #category : #'registro de ubicaciones' }

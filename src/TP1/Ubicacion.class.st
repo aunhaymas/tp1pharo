@@ -9,7 +9,7 @@ Class {
 
 { #category : #cost }
 Ubicacion >> costo [
-	^0.
+	self SubclassResponsibility .
 ]
 
 { #category : #intialization }
