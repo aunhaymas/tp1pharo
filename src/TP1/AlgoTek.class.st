@@ -47,18 +47,19 @@ AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 ]
 
 { #category : #intialization }
-AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [ 
+AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [
+
 	| artista |
-	artista:= ArtistaInternacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
-	self iniciarConEvento: unEvento  conArtista: artista.
-	
+	artista := ArtistaInternacional new conTarifa: unaTarifa.
+	self iniciarConEvento: unEvento conArtista: artista
 ]
 
 { #category : #initialization }
 AlgoTek >> iniciarConEvento: unEvento conArtistaNacional: unArtista conTarifaArtista: unaTarifa [
-	|artista |
-	artista:= ArtistaNacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
-	self iniciarConEvento: unEvento  conArtista: artista.
+
+	| artista |
+	artista := ArtistaNacional new conTarifa: unaTarifa.
+	self iniciarConEvento: unEvento conArtista: artista
 ]
 
 { #category : #initialization }

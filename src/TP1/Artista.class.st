@@ -8,13 +8,12 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #intialization }
+Artista >> conTarifa: unaTarifa [
+	tarifa := unaTarifa.
+]
+
 { #category : #cost }
 Artista >> costo [ 
 self subclassResponsibility.
-]
-
-{ #category : #intialization }
-Artista >> iniciarConNombre: unNombre conTarifa: unaTarifa [
-	nombre := unNombre.
-	tarifa := unaTarifa.
 ]
