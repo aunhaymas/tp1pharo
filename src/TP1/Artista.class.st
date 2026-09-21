@@ -10,7 +10,7 @@ Class {
 
 { #category : #cost }
 Artista >> costo [ 
-^self subclassResponsibility.
+self subclassResponsibility.
 ]
 
 { #category : #intialization }

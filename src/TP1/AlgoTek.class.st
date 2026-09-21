@@ -7,7 +7,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'not defined category' }
 AlgoTek class >> registrarEvento: unEvento deArtistaInternacional: unArtista conTarifaArtista: unaTarifa [
 		|newAlgoTek |
 	newAlgoTek := self new iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa .
@@ -43,14 +43,14 @@ AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 	| evento |
 	evento:=Evento new iniciarConArtista: unArtista  .
 	eventos at: unEvento put:evento.
-	^self
+	self
 ]
 
 { #category : #intialization }
 AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [ 
 	| artista |
 	artista:= ArtistaInternacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
-	^ self iniciarConEvento: unEvento  conArtista: artista.
+	self iniciarConEvento: unEvento  conArtista: artista.
 	
 ]
 
@@ -58,7 +58,7 @@ AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTari
 AlgoTek >> iniciarConEvento: unEvento conArtistaNacional: unArtista conTarifaArtista: unaTarifa [
 	|artista |
 	artista:= ArtistaNacional new iniciarConNombre: unArtista conTarifa: unaTarifa.
-	^ self iniciarConEvento: unEvento  conArtista: artista.
+	self iniciarConEvento: unEvento  conArtista: artista.
 ]
 
 { #category : #initialization }

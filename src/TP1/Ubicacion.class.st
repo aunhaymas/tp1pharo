@@ -9,12 +9,12 @@ Class {
 
 { #category : #cost }
 Ubicacion >> costo [
- ^self subclassResponsibility.
+ self subclassResponsibility.
 ]
 
 { #category : #cost }
 Ubicacion >> hayLugarDisponible [
-	^self subclassResponsibility.
+	self subclassResponsibility.
 ]
 
 { #category : #intialization }
@@ -24,5 +24,5 @@ tarifa :=unaTarifa.
 
 { #category : #cost }
 Ubicacion >> reservar [
-	^self subclassResponsibility.
+	self subclassResponsibility.
 ]

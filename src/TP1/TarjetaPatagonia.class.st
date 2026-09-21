@@ -4,7 +4,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'not defined category' }
 TarjetaPatagonia >> aplicarDescuento: costo [
 	^costo*0.8.
 ]

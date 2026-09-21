@@ -4,7 +4,8 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'not defined category' }
 Tarjeta class >> conNombre:unNombre [
  unNombre = 'Patagonia' ifTrue: [ ^TarjetaPatagonia new ].
+TarjetaNoSoportada signal
 ]
