@@ -12,7 +12,7 @@ Class {
 Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| ubicacion costo |
 	ubicacion:= ubicaciones at: unaUbicacion.
-	costo := artista costo + ubicacion reservar.
+	costo := artista costo + ubicacion costo.
 	costo := metodoDePago aplicarDescuento: costo.
 	^costo.
 ]
@@ -61,4 +61,13 @@ Evento >> registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibl
 	|ubicacion|
 	ubicacion := VIP new iniciarConTarifa: unaTarifa conLugaresDisponibles: lugaresDisponibles.
 	ubicaciones at: unaUbicacion put: ubicacion.
+]
+
+{ #category : #'costo de entrada' }
+Evento >> reservarEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
+	| costo ubicacion |
+	costo:= self costoDeEntradaEnUbicacion: unaUbicacion  pagandoCon: metodoDePago.
+	ubicacion:=(ubicaciones at: unaUbicacion).
+	ubicacion reservar.
+	^costo.
 ]

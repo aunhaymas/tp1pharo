@@ -4,9 +4,6 @@ Class {
 	#instVars : [
 		'eventos'
 	],
-	#classInstVars : [
-		'deArtistaNacional'
-	],
 	#category : #TP1
 }
 
@@ -30,7 +27,7 @@ AlgoTek class >> registrarEvento: unEvento deArtistaNacional: unArtista conTarif
 AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| evento costoAPagar |
 	evento := eventos at: unEvento.
-	costoAPagar := evento costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago.
+	costoAPagar := evento reservarEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago.
 	^costoAPagar.
 ]
 

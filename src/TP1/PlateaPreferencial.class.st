@@ -20,5 +20,5 @@ PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
 
 { #category : #cost }
 PlateaPreferencial >> reservar [ 
-^self costo.
+"Platea no tiene una capacidad limitada"
 ]

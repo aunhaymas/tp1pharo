@@ -11,5 +11,5 @@ Campo >> costo [
 
 { #category : #cost }
 Campo >> reservar [ 
-^self costo.
+"Campo no tiene una capacidad limitada"
 ]
