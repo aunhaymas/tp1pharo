@@ -10,6 +10,11 @@ Campo >> costo [
 ]
 
 { #category : #cost }
+Campo >> hayLugarDisponible [
+	^true.
+]
+
+{ #category : #cost }
 Campo >> reservar [ 
 "Campo no tiene una capacidad limitada"
 ]

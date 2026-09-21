@@ -18,16 +18,18 @@ Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 ]
 
 { #category : #'costo de entrada' }
-Evento >> entradaMasBarataPagandoCon: metodoDePago [ 
-	|costoMinimo|
-	costoMinimo := self costoDeEntradaEnUbicacion:  ubicaciones keys first  pagandoCon: metodoDePago.
-	ubicaciones keysDo: [ :id |
-		|costo|
-		costo :=self costoDeEntradaEnUbicacion: id pagandoCon: metodoDePago.
-		costoMinimo := costoMinimo min: costo.
-		 ].
-	^costoMinimo.
-	
+Evento >> entradaMasBarataPagandoCon: metodoDePago [
+    | costoMinimo |
+    costoMinimo := Float infinity.
+    ubicaciones keysDo: [ :id |
+        | ubicacion costo |
+        ubicacion := ubicaciones at: id.
+        ubicacion hayLugarDisponible ifTrue: [
+            costo := self costoDeEntradaEnUbicacion: id pagandoCon: metodoDePago.
+            costoMinimo := costoMinimo min: costo.].
+    ].
+
+    ^costoMinimo
 ]
 
 { #category : #'as yet unclassified' }
@@ -66,8 +68,9 @@ Evento >> registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibl
 { #category : #'costo de entrada' }
 Evento >> reservarEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| costo ubicacion |
-	costo:= self costoDeEntradaEnUbicacion: unaUbicacion  pagandoCon: metodoDePago.
 	ubicacion:=(ubicaciones at: unaUbicacion).
+	ubicacion hayLugarDisponible ifFalse: [ NoHayLugarDisponible signal ].
+	costo:= self costoDeEntradaEnUbicacion: unaUbicacion  pagandoCon: metodoDePago.
 	ubicacion reservar.
 	^costo.
 ]

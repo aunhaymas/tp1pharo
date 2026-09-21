@@ -12,6 +12,11 @@ Ubicacion >> costo [
  ^self subclassResponsibility.
 ]
 
+{ #category : #cost }
+Ubicacion >> hayLugarDisponible [
+	^self subclassResponsibility.
+]
+
 { #category : #intialization }
 Ubicacion >> iniciarConTarifa: unaTarifa [
 tarifa :=unaTarifa.

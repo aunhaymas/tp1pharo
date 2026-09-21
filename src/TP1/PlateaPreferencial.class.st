@@ -12,6 +12,11 @@ PlateaPreferencial >> costo [
  ^numeroUbicacion * tarifa
 ]
 
+{ #category : #cost }
+PlateaPreferencial >> hayLugarDisponible [
+	^true.
+]
+
 { #category : #intialization }
 PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
 	self iniciarConTarifa: unaTarifa.

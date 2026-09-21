@@ -10,10 +10,13 @@ Class {
 { #category : #cost }
 VIP >> costo [
 	| costo |
-	lugaresDisponibles = 0 ifTrue: [ 
-		NoHayLugarDisponible signal ].
 	costo :=tarifa /  lugaresDisponibles .
 	^costo.
+]
+
+{ #category : #cost }
+VIP >> hayLugarDisponible [
+	^lugaresDisponibles > 0.
 ]
 
 { #category : #intialization }
@@ -24,7 +27,7 @@ VIP >> iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
 
 { #category : #cost }
 VIP >> reservar [
-	lugaresDisponibles = 0 ifTrue: [ 
+	self hayLugarDisponible  ifFalse: [ 
 		NoHayLugarDisponible signal  ].
 	lugaresDisponibles := lugaresDisponibles -1.
 	
