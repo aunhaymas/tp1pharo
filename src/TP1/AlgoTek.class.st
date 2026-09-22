@@ -75,7 +75,7 @@ AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: unaUbicacion tarifa: un
 	evento registrarUbicacionCampo: unaUbicacion  tarifa: unaTarifa.
 ]
 
-{ #category : #'Manejo de eventos' }
+{ #category : #'manejo de eventos' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionPlateaPreferencial: unaUbicacion tarifa: unaTarifa [ 
 	|evento|
 	evento:= eventos at: unEvento.
