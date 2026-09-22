@@ -1,5 +1,5 @@
 "
-Clase: Artista Nacional
+Clase: ArtistaNacional
 Represento un Artista concreto que participa en un Evento
 
 Responsabilidad:
