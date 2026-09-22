@@ -53,6 +53,8 @@ VIP >> iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
 
 { #category : #reserva }
 VIP >> reservar [
+	lugaresDisponibles = 0 ifTrue: [ 
+		NoHayLugarDisponible signal ].
 	lugaresDisponibles := lugaresDisponibles -1.
 	
 ]
