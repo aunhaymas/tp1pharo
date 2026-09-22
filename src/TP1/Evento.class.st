@@ -32,7 +32,7 @@ Evento >> entradaMasBarataPagandoCon: metodoDePago [
     ^costoMinimo
 ]
 
-{ #category : #'not defined category' }
+{ #category : #initialization }
 Evento >> iniciarConArtista: unArtista [
 	artista := unArtista.
 	

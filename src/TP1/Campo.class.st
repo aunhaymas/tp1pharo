@@ -4,17 +4,17 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #cost }
+{ #category : #costo }
 Campo >> costo [ 
  ^tarifa.
 ]
 
-{ #category : #cost }
+{ #category : #disponibilidad }
 Campo >> hayLugarDisponible [
 	^true.
 ]
 
-{ #category : #cost }
+{ #category : #reserva }
 Campo >> reservar [ 
 "Campo no tiene una capacidad limitada"
 ]

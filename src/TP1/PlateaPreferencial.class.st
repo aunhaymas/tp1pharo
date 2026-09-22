@@ -7,12 +7,12 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #cost }
+{ #category : #costo }
 PlateaPreferencial >> costo [
  ^numeroUbicacion * tarifa
 ]
 
-{ #category : #cost }
+{ #category : #disponibilidad }
 PlateaPreferencial >> hayLugarDisponible [
 	^true.
 ]
@@ -23,7 +23,7 @@ PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
 	numeroUbicacion := (unID last: 2) asNumber.
 ]
 
-{ #category : #cost }
+{ #category : #reserva }
 PlateaPreferencial >> reservar [ 
 "Platea no tiene una capacidad limitada"
 ]

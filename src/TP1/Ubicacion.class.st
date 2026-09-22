@@ -7,22 +7,22 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #cost }
+{ #category : #costo }
 Ubicacion >> costo [
  self subclassResponsibility.
 ]
 
-{ #category : #cost }
+{ #category : #disponibilidad }
 Ubicacion >> hayLugarDisponible [
 	self subclassResponsibility.
 ]
 
-{ #category : #intialization }
+{ #category : #initialization }
 Ubicacion >> iniciarConTarifa: unaTarifa [
 tarifa :=unaTarifa.
 ]
 
-{ #category : #cost }
+{ #category : #reserva }
 Ubicacion >> reservar [
 	self subclassResponsibility.
 ]

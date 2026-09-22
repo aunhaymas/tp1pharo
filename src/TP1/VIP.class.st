@@ -7,14 +7,14 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #cost }
+{ #category : #costo }
 VIP >> costo [
 	| costo |
 	costo :=tarifa /  lugaresDisponibles .
 	^costo.
 ]
 
-{ #category : #cost }
+{ #category : #disponibilidad }
 VIP >> hayLugarDisponible [
 	^lugaresDisponibles > 0.
 ]
@@ -25,7 +25,7 @@ VIP >> iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
 	lugaresDisponibles := cantidadLugares.
 ]
 
-{ #category : #cost }
+{ #category : #reserva }
 VIP >> reservar [
 	lugaresDisponibles := lugaresDisponibles -1.
 	
