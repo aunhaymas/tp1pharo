@@ -45,7 +45,8 @@ Class {
 { #category : #'costo de entrada' }
 Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| ubicacion costo |
-	ubicacion:= ubicaciones at: unaUbicacion.
+	
+	ubicacion:= ubicaciones at: unaUbicacion ifAbsent: [ UbicacionNoRegistrada signal ].
 	costo := artista costo + ubicacion costo.
 	costo := metodoDePago aplicarDescuento: costo.
 	^costo.
@@ -62,7 +63,7 @@ Evento >> entradaMasBarataPagandoCon: metodoDePago [
             costo := self costoDeEntradaEnUbicacion: id pagandoCon: metodoDePago.
             costoMinimo := costoMinimo min: costo.].
     ].
-
+	costoMinimo = Float infinity ifTrue: [NoHayEntradasDisponibles signal].
     ^costoMinimo
 ]
 
