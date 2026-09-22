@@ -7,7 +7,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #cost }
+{ #category : #costo }
 Artista >> costo [ 
 self subclassResponsibility.
 ]

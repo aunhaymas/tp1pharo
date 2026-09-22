@@ -28,7 +28,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #accessing }
+{ #category : #costo }
 ArtistaNacional >> costo [ 
 ^tarifa log.
 ]

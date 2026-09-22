@@ -4,7 +4,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #accessing }
+{ #category : #costo }
 ArtistaInternacional >> costo [ 
 	^(tarifa*2)/5 +1000.
 ]

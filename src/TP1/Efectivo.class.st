@@ -4,7 +4,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'not defined category' }
+{ #category : #pago }
 Efectivo >> aplicarDescuento: costo [
 	^costo.
 ]
