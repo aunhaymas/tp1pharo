@@ -1,3 +1,31 @@
+"
+Clase: AlgoTek
+Represento el sistema AlgoTek (Sistema de gestión de entradas), encargado de gestionar eventos y el costo de las entradas a esos eventos.
+
+Responsabilidad:
+Manejo los eventos registrados en el sistema y permito registrar artistas y ubicaciones. También permito consultar el costo de las entradas de los eventos.
+
+Colaboradores:
+Colaboro con la entidad Evento, a la cual delego las operaciones de cada evento. También colaboro indirectamente con Artista, Ubicacion y los medios de pago mediante los mensajes que envío a cada Evento.
+
+API pública y mensajes:
+
+- ""registrarEvento:deArtistaNacional:conTarifaArtista:"" — creo una instancia de AlgoTek con un evento asociado a un artista nacional.
+- ""registrarEvento:deArtistaInternacional:conTarifaArtista:"" — creo un sistema AlgoTek con un evento asociado a un artista internacional.
+- ""paraEvento:registrarUbicacionCampo:tarifa:"" — registro una ubicacion Campo en un evento previamente guardado.
+- ""paraEvento:registrarUbicacionPlateaPreferencial:tarifa:"" — registro una ubicacion PlateaPreferencial en un evento previamente guardado.
+- ""paraEvento:registrarUbicacionVIP:tarifa:lugaresDisponibles:"" — registro una ubicacion VIP en un evento previamente guardado.
+- ""costoEntradaPara:enUbicacion:pagandoCon:"" — obtengo el costo de una entrada y realizo la reserva de la ubicacion.
+- ""entradaMasBarataPara:pagandoCon:"" — consulto el costo de la entrada más barata disponible de un evento.
+
+Representación interna y puntos importantes:
+
+- Contiene el atributo ""eventos"", que relaciona cada identificador de evento con su correspondiente objeto ""Evento"".
+- Las operaciones específicas de cada evento son delegadas a su objeto ""Evento"".
+- Los mensajes de creación de eventos permiten crear una instancia de ""AlgoTek"" registrando un evento con un artista nacional o internacional.
+- La clase utiliza polimorfismo al delegar en los objetos ""Artista"", ""Ubicacion"" y ""metodoDePago"", sin conocer sus implementaciones concretas.
+
+"
 Class {
 	#name : #AlgoTek,
 	#superclass : #Object,
