@@ -19,7 +19,7 @@ VIP >> hayLugarDisponible [
 	^lugaresDisponibles > 0.
 ]
 
-{ #category : #intialization }
+{ #category : #initialization }
 VIP >> iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
 	self iniciarConTarifa: unaTarifa.
 	lugaresDisponibles := cantidadLugares.
