@@ -45,8 +45,12 @@ PlateaPreferencial >> hayLugarDisponible [
 
 { #category : #initialization }
 PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
+
 	self iniciarConTarifa: unaTarifa.
-	numeroUbicacion := (unID last: 2) asNumber.
+	(unID size < 2 or: [
+		 (unID last: 2) anySatisfy: [ :caracter | caracter isDigit not ] ])
+		ifTrue: [ NombreDeUbicacionInvalida signal ].
+	numeroUbicacion := (unID last: 2) asNumber
 ]
 
 { #category : #reserva }
