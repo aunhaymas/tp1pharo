@@ -97,11 +97,11 @@ AlgoTek >> initialize [
 ]
 
 { #category : #'registro de ubicaciones' }
-AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: nombreUbicacion tarifa: unaTarifa [
+AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
 	| evento ubicacion |
 	evento := eventos at: unEvento.
 	ubicacion  := Campo new iniciarConTarifa: unaTarifa .
-	evento registrarUbicacion: ubicacion conID: nombreUbicacion.
+	evento registrarUbicacion: ubicacion conID: unaUbicacion.
 	
 ]
 
