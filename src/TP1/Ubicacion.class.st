@@ -32,6 +32,14 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #'instance creation' }
+Ubicacion class >> conTarifa: unaTarifa [
+  |unaUbicacion|
+	unaUbicacion := self new.
+	unaUbicacion iniciarConTarifa: unaTarifa .
+	^self
+]
+
 { #category : #costo }
 Ubicacion >> costo [
  self subclassResponsibility.

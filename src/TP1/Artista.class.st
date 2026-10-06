@@ -30,6 +30,14 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #initialization }
+Artista class >> conTarifa: unaTarifa [ 
+		| artista |
+	artista := self new.
+	artista iniciarConTarifa: unaTarifa.
+	^artista 
+]
+
 { #category : #costo }
 Artista >> costo [ 
 self subclassResponsibility.

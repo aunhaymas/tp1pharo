@@ -54,7 +54,7 @@ AlgoTek class >> registrarEvento: unEvento deArtistaNacional: unArtista conTarif
 { #category : #'costo de entrada' }
 AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| evento costoAPagar |
-	evento := eventos at: unEvento.
+	evento := self eventoConNombre: unEvento.
 	costoAPagar := evento reservarEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago.
 	^costoAPagar.
 ]
@@ -62,14 +62,19 @@ AlgoTek >> costoEntradaPara: unEvento enUbicacion: unaUbicacion pagandoCon: meto
 { #category : #'costo de entrada' }
 AlgoTek >> entradaMasBarataPara: unEvento pagandoCon: metodoDePago [
 	| evento |
-	evento := eventos at: unEvento.
+	evento := self eventoConNombre: unEvento.
 	^evento entradaMasBarataPagandoCon: metodoDePago.
+]
+
+{ #category : #private }
+AlgoTek >> eventoConNombre: unNombre [
+	^ eventos at: unNombre.
 ]
 
 { #category : #initialization }
 AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 	| evento |
-	evento:=Evento new iniciarConArtista: unArtista  .
+	evento:=Evento iniciarConArtista: unArtista.
 	eventos at: unEvento put:evento.
 	self
 ]
@@ -78,7 +83,7 @@ AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [
 
 	| artista |
-	artista := ArtistaInternacional new iniciarConTarifa: unaTarifa.
+	artista := ArtistaInternacional iniciarConTarifa: unaTarifa.
 	self iniciarConEvento: unEvento conArtista: artista
 ]
 
@@ -86,7 +91,7 @@ AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTari
 AlgoTek >> iniciarConEvento: unEvento conArtistaNacional: unArtista conTarifaArtista: unaTarifa [
 
 	| artista |
-	artista := ArtistaNacional new iniciarConTarifa: unaTarifa.
+	artista := ArtistaNacional iniciarConTarifa: unaTarifa.
 	self iniciarConEvento: unEvento conArtista: artista
 ]
 
@@ -96,27 +101,31 @@ AlgoTek >> initialize [
 	eventos := Dictionary new.
 ]
 
+{ #category : #private }
+AlgoTek >> paraEvento: unEvento registrarUbicacion: unaUbicacion conIdentificador: unIdentificador [
+    | evento |
+    evento := self eventoConNombre: unEvento.
+    evento registrarUbicacion: unaUbicacion conID: unIdentificador.
+]
+
 { #category : #'registro de ubicaciones' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
 	| evento ubicacion |
-	evento := eventos at: unEvento.
-	ubicacion  := Campo new iniciarConTarifa: unaTarifa .
-	evento registrarUbicacion: ubicacion conID: unaUbicacion.
+	ubicacion  := Campo iniciarConTarifa: unaTarifa .
+	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 	
 ]
 
 { #category : #'manejo de eventos' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionPlateaPreferencial: unaUbicacion tarifa: unaTarifa [ 
 	|evento ubicacion |
-	evento:= eventos at: unEvento.
-	ubicacion := PlateaPreferencial new iniciarConTarifa: unaTarifa conIdentificador: unaUbicacion.
-	evento registrarUbicacion: ubicacion conID: unaUbicacion.
+	ubicacion := PlateaPreferencial iniciarConTarifa: unaTarifa conIdentificador: unaUbicacion.
+	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 ]
 
 { #category : #'registro de ubicaciones' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibles: lugaresDisponibles [
 |evento ubicacion |
-	evento:= eventos at: unEvento.
-	ubicacion := VIP new iniciarConTarifa: unaTarifa conLugaresDisponibles: lugaresDisponibles.
-	evento registrarUbicacion: ubicacion  conID: unaUbicacion.
+	ubicacion := VIP iniciarConTarifa: unaTarifa conLugaresDisponibles: lugaresDisponibles.
+	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 ]
