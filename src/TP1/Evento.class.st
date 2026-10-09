@@ -42,6 +42,15 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #'as yet unclassified' }
+Evento class >> conArtista: unArtista [
+	|evento|
+	^self new iniciarConArtista: unArtista.
+
+
+	
+]
+
 { #category : #'costo de entrada' }
 Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 	| ubicacion costo |

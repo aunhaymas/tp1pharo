@@ -33,6 +33,11 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #'as yet unclassified' }
+VIP class >> conTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
+^self new iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares.
+]
+
 { #category : #costo }
 VIP >> costo [
 	| costo |

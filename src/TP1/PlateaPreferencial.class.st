@@ -33,6 +33,11 @@ Class {
 	#category : #TP1
 }
 
+{ #category : #'as yet unclassified' }
+PlateaPreferencial class >> conTarifa: unaTarifa conIdentificador: unIdentificador [
+^ self new iniciarConTarifa: unaTarifa conIdentificador: unIdentificador.
+]
+
 { #category : #costo }
 PlateaPreferencial >> costo [
  ^numeroUbicacion * tarifa
@@ -51,7 +56,6 @@ PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unIdentifica
 	[ NombreDeUbicacionInvalida signal ].
 
 	[ numeroUbicacion := (unIdentificador last: 2) asNumber ]
-	"Segun el playground, se lanza Error si un caracter no es un numero"
 	on: Error do: [ NombreDeUbicacionInvalida signal ].
 
 ]

@@ -74,7 +74,7 @@ AlgoTek >> eventoConNombre: unNombre [
 { #category : #initialization }
 AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 	| evento |
-	evento:=Evento iniciarConArtista: unArtista.
+	evento:=Evento conArtista: unArtista.
 	eventos at: unEvento put:evento.
 	self
 ]
@@ -83,7 +83,7 @@ AlgoTek >> iniciarConEvento: unEvento conArtista: unArtista [
 AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTarifaArtista: unaTarifa [
 
 	| artista |
-	artista := ArtistaInternacional iniciarConTarifa: unaTarifa.
+	artista := ArtistaInternacional conTarifa: unaTarifa.
 	self iniciarConEvento: unEvento conArtista: artista
 ]
 
@@ -91,7 +91,7 @@ AlgoTek >> iniciarConEvento: unEvento conArtistaInternacional: unArtista conTari
 AlgoTek >> iniciarConEvento: unEvento conArtistaNacional: unArtista conTarifaArtista: unaTarifa [
 
 	| artista |
-	artista := ArtistaNacional iniciarConTarifa: unaTarifa.
+	artista := ArtistaNacional conTarifa: unaTarifa.
 	self iniciarConEvento: unEvento conArtista: artista
 ]
 
@@ -111,7 +111,7 @@ AlgoTek >> paraEvento: unEvento registrarUbicacion: unaUbicacion conIdentificado
 { #category : #'registro de ubicaciones' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
 	| evento ubicacion |
-	ubicacion  := Campo iniciarConTarifa: unaTarifa .
+	ubicacion  := Campo conTarifa: unaTarifa .
 	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 	
 ]
@@ -119,13 +119,13 @@ AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: unaUbicacion tarifa: un
 { #category : #'manejo de eventos' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionPlateaPreferencial: unaUbicacion tarifa: unaTarifa [ 
 	|evento ubicacion |
-	ubicacion := PlateaPreferencial iniciarConTarifa: unaTarifa conIdentificador: unaUbicacion.
+	ubicacion := PlateaPreferencial conTarifa: unaTarifa conIdentificador: unaUbicacion.
 	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 ]
 
 { #category : #'registro de ubicaciones' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionViP: unaUbicacion tarifa: unaTarifa lugaresDisponibles: lugaresDisponibles [
 |evento ubicacion |
-	ubicacion := VIP iniciarConTarifa: unaTarifa conLugaresDisponibles: lugaresDisponibles.
+	ubicacion := VIP conTarifa: unaTarifa conLugaresDisponibles: lugaresDisponibles.
 	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 ]

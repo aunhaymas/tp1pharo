@@ -27,6 +27,10 @@ Class {
 
 { #category : #'instance creation' }
 Tarjeta class >> conNombre:unNombre [
- unNombre = 'Patagonia' ifTrue: [ ^TarjetaPatagonia new ].
-TarjetaNoSoportada signal
+^self new.
+]
+
+{ #category : #pago }
+Tarjeta >> aplicarDescuento: costo [
+	^costo*0.8.
 ]
