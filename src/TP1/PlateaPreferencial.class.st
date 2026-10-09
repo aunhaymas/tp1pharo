@@ -44,13 +44,16 @@ PlateaPreferencial >> hayLugarDisponible [
 ]
 
 { #category : #initialization }
-PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unID [
+PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unIdentificador [
 
 	self iniciarConTarifa: unaTarifa.
-	(unID size < 2 or: [
-		 (unID last: 2) anySatisfy: [ :caracter | caracter isDigit not ] ])
-		ifTrue: [ NombreDeUbicacionInvalida signal ].
-	numeroUbicacion := (unID last: 2) asNumber
+	unIdentificador size < 2 ifTrue: 
+	[ NombreDeUbicacionInvalida signal ].
+
+	[ numeroUbicacion := (unIdentificador last: 2) asNumber ]
+	"Segun el playground, se lanza Error si un caracter no es un numero"
+	on: Error do: [ NombreDeUbicacionInvalida signal ].
+
 ]
 
 { #category : #reserva }
