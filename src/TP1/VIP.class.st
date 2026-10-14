@@ -33,7 +33,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 VIP class >> conTarifa: unaTarifa conLugaresDisponibles: cantidadLugares [
 ^self new iniciarConTarifa: unaTarifa conLugaresDisponibles: cantidadLugares.
 ]

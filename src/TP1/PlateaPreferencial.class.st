@@ -33,7 +33,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 PlateaPreferencial class >> conTarifa: unaTarifa conIdentificador: unIdentificador [
 ^ self new iniciarConTarifa: unaTarifa conIdentificador: unIdentificador.
 ]
