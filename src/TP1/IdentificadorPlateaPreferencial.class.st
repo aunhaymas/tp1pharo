@@ -7,12 +7,12 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 IdentificadorPlateaPreferencial class >> conIdentificador: unIdentificador [
 	^self new iniciarConIdentificador: unIdentificador.
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #initialization }
 IdentificadorPlateaPreferencial >> iniciarConIdentificador: unIdentificador [
 	unIdentificador size < 2 ifTrue: 
 	[ NombreDeUbicacionInvalida signal ].
