@@ -42,7 +42,7 @@ Class {
 	#category : #TP1
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 Evento class >> conArtista: unArtista [
 	^self new iniciarConArtista: unArtista.
 
