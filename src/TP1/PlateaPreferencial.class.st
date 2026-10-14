@@ -28,7 +28,7 @@ Class {
 	#name : #PlateaPreferencial,
 	#superclass : #Ubicacion,
 	#instVars : [
-		'numeroUbicacion'
+		'identificador'
 	],
 	#category : #TP1
 }
@@ -40,7 +40,7 @@ PlateaPreferencial class >> conTarifa: unaTarifa conIdentificador: unIdentificad
 
 { #category : #costo }
 PlateaPreferencial >> costo [
- ^numeroUbicacion * tarifa
+ ^identificador numeroUbicacion * tarifa
 ]
 
 { #category : #disponibilidad }
@@ -50,14 +50,9 @@ PlateaPreferencial >> hayLugarDisponible [
 
 { #category : #initialization }
 PlateaPreferencial >> iniciarConTarifa: unaTarifa conIdentificador: unIdentificador [
-
 	self iniciarConTarifa: unaTarifa.
-	unIdentificador size < 2 ifTrue: 
-	[ NombreDeUbicacionInvalida signal ].
-
-	[ numeroUbicacion := (unIdentificador last: 2) asNumber ]
-	on: Error do: [ NombreDeUbicacionInvalida signal ].
-
+	identificador:= IdentificadorPlateaPreferencial conIdentificador: unIdentificador.
+	
 ]
 
 { #category : #reserva }

@@ -44,7 +44,6 @@ Class {
 
 { #category : #'as yet unclassified' }
 Evento class >> conArtista: unArtista [
-	|evento|
 	^self new iniciarConArtista: unArtista.
 
 

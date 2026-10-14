@@ -110,7 +110,7 @@ AlgoTek >> paraEvento: unEvento registrarUbicacion: unaUbicacion conIdentificado
 
 { #category : #'registro de ubicaciones' }
 AlgoTek >> paraEvento: unEvento registrarUbicacionCampo: unaUbicacion tarifa: unaTarifa [
-	| evento ubicacion |
+	| ubicacion |
 	ubicacion  := Campo conTarifa: unaTarifa .
 	self paraEvento: unEvento registrarUbicacion: ubicacion conIdentificador: unaUbicacion.
 	

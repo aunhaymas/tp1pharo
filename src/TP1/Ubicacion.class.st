@@ -37,7 +37,7 @@ Ubicacion class >> conTarifa: unaTarifa [
   |unaUbicacion|
 	unaUbicacion := self new.
 	unaUbicacion iniciarConTarifa: unaTarifa .
-	^self
+	^unaUbicacion
 ]
 
 { #category : #costo }
