@@ -1,23 +1,15 @@
 "
-Clase: Tarjeta
-Represento una tarjeta como medio de pago.
+Clase: Tarjeta Represento un medio de pago con tarjeta. 
 
-Responsabilidad:
-Creo la tarjeta correspondiente al nombre recibido, siempre y cuando el nombre sea válido.
+Responsabilidad: Aplico el comportamiento correspondiente al pago con tarjeta. Aplico un descuento del 20% sobre el costo final de la entrada. 
 
-Colaboradores:
-Colaboro con TarjetaPatagonia, que representa un medio de pago.
+Colaboradores: Colaboro con la entidad Evento, que utiliza mi mensaje aplicarDescuento: para calcular el costo final de una entrada. 
 
-API pública y mensajes:
-
-- ""conNombre: unNombre"" — creo una tarjeta del tipo indicado. Si el nombre no corresponde a una tarjeta soportada, se informa la situación mediante la excepción TarjetaNoSoportada.
-	tarjeta := Tarjeta conNombre: 'Patagonia'.
+API pública y mensajes: • ""conNombre: unNombre"" — creo una instancia de Tarjeta a partir de un nombre. • ""aplicarDescuento: costo"" — retorno el costo aplicando un descuento del 20%. 
 
 Representación interna y puntos importantes:
-
-- Esta clase no contiene atributos.
-- El mensaje ""conNombre:"" es un mensaje de clase utilizado como punto de creación de las tarjetas.
-
+- Esta clase no contiene atributos. 
+- Implemento el mensaje aplicarDescuento: de forma polimórfica respecto de los distintos medios de pago.
 "
 Class {
 	#name : #Tarjeta,
