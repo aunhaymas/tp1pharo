@@ -5,9 +5,14 @@ Class {
 }
 
 { #category : #tests }
-TarjetaTest >> test04TarjetaConNombreInvalidoNoSeSoporta [
-
-	self should: [Tarjeta conNombre: 'T4RJ374 1NV4L1D4'] raise: TarjetaNoSoportada.
+TarjetaTest >> test01TarjetaAplicaDescuentoCorrespondiente [
+| tarjeta costoOriginal costoConDescuento | 
+"Arrange" 
+tarjeta := Tarjeta conNombre: 'Patagonia'. costoOriginal := 1000.
+"Act" 
+costoConDescuento := tarjeta aplicarDescuento: costoOriginal. 
+"Assert" 
+self assert: costoConDescuento equals: 800
 	
 	
 ]
