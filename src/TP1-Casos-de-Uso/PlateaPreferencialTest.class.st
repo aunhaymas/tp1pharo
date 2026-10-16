@@ -33,7 +33,7 @@ PlateaPreferencialTest >> testCrearPlateaPreferencialConNombreInvalidoLanzaExcep
 ]
 
 { #category : #tests }
-PlateaPreferencialTest >> testUnCampoRecienCreadoTieneLugarDisponible [
+PlateaPreferencialTest >> testUnaPlateaPreferencialRecienCreadaTieneLugarDisponible [
 	|platea|
 	platea := PlateaPreferencial conTarifa: 10 conIdentificador: 'ahm90'.
 	self assert: platea hayLugarDisponible equals: true.
