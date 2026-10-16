@@ -7,7 +7,7 @@ Class {
 { #category : #tests }
 VIPTest >> testCalcularCostoDeUnVIPConLugaresDisponiblesDevuelveLaTarifaDivididaPorLosLugaresDisponibles [
    | vip |
-   vip := VIP new iniciarConTarifa: 10 conLugaresDisponibles: 2.
+   vip := VIP conTarifa: 10 conLugaresDisponibles: 2.
    self assert: vip costo equals: 5.
 
 	
@@ -16,7 +16,7 @@ VIPTest >> testCalcularCostoDeUnVIPConLugaresDisponiblesDevuelveLaTarifaDividida
 { #category : #tests }
 VIPTest >> testCalcularCostoDeUnVIPSinLugaresDisponiblesLanzaZeroDivide [
     | vip |
-    vip := VIP new iniciarConTarifa: 1 conLugaresDisponibles: 0.
+    vip := VIP conTarifa: 1 conLugaresDisponibles: 0.
 
     self should: [ vip costo ] raise: ZeroDivide.
 ]
@@ -24,7 +24,7 @@ VIPTest >> testCalcularCostoDeUnVIPSinLugaresDisponiblesLanzaZeroDivide [
 { #category : #tests }
 VIPTest >> testReservarDeUnVIPConLugaresDisponible [
     | vip |
-    vip := VIP new iniciarConTarifa: 1 conLugaresDisponibles: 1.
+    vip := VIP conTarifa: 1 conLugaresDisponibles: 1.
 
 	self shouldnt: [ vip reservar ] raise: NoHayLugarDisponible.
 ]
@@ -32,7 +32,7 @@ VIPTest >> testReservarDeUnVIPConLugaresDisponible [
 { #category : #tests }
 VIPTest >> testReservarDeUnVIPSinLugaresDisponiblesLanzaNoHayLugarDisponible [
     | vip |
-    vip := VIP new iniciarConTarifa: 1 conLugaresDisponibles: 0.
+    vip := VIP conTarifa: 1 conLugaresDisponibles: 0.
 
     self should: [ vip reservar ] raise: NoHayLugarDisponible .
 ]
@@ -40,7 +40,7 @@ VIPTest >> testReservarDeUnVIPSinLugaresDisponiblesLanzaNoHayLugarDisponible [
 { #category : #tests }
 VIPTest >> testReservarUnaEntradaEnUnVIPDisminuyeLaCantidadDeLugaresDisponibles [
     |vip |
-    vip := VIP new iniciarConTarifa: 0 conLugaresDisponibles: 2.
+    vip := VIP conTarifa: 0 conLugaresDisponibles: 2.
 
     vip reservar.
     self assert: vip hayLugarDisponible equals: true.

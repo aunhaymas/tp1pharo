@@ -7,11 +7,11 @@ Class {
 { #category : #tests }
 EventoTest >> testCalcularCostoDeUnaEntradaAplicaElDescuentoDelMedioDePago [
 	| evento artista tarjeta costoEsperado |
-	artista := ArtistaNacional new iniciarConTarifa: 100.
+	artista := ArtistaNacional conTarifa: 100.
 	tarjeta := Tarjeta conNombre: 'Patagonia'.
-	evento := Evento new iniciarConArtista: artista.
+	evento := Evento conArtista: artista.
 
-	evento registrarUbicacion: (Campo new iniciarConTarifa: 50) conID: 'Campo'.
+	evento registrarUbicacion: (Campo conTarifa: 50) conID: 'Campo'.
 	costoEsperado := (100 log + 50) * 0.8.
 	self assert: (evento costoDeEntradaEnUbicacion: 'Campo' pagandoCon: tarjeta)
 		closeTo: costoEsperado
@@ -21,11 +21,11 @@ EventoTest >> testCalcularCostoDeUnaEntradaAplicaElDescuentoDelMedioDePago [
 { #category : #tests }
 EventoTest >> testCalcularCostoDeUnaEntradaSumaElCostoDelArtistaYDeLaUbicacionYAplicaElDescuento [
 	| evento artista efectivo costoEsperado |
-	artista := ArtistaNacional new iniciarConTarifa: 100.
+	artista := ArtistaNacional conTarifa: 100.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
+	evento := Evento conArtista: artista.
 	
-	evento registrarUbicacion: (Campo new iniciarConTarifa: 50) conID: 'Campo'.
+	evento registrarUbicacion: (Campo conTarifa: 50) conID: 'Campo'.
 	costoEsperado := 100 log + 50.
 	
 	self assert: (evento costoDeEntradaEnUbicacion: 'Campo' pagandoCon: efectivo)
@@ -37,12 +37,12 @@ EventoTest >> testCalcularCostoDeUnaEntradaSumaElCostoDelArtistaYDeLaUbicacionYA
 EventoTest >> testEntradaMasBarataConTodasLasUbicacionesAgotadasLanzaNoHayEntradasDisponibles [
     | evento artista efectivo ubicacion |
     
-    artista := ArtistaNacional new iniciarConTarifa: 1.
+    artista := ArtistaNacional conTarifa: 1.
     efectivo := Efectivo new.
-    evento := Evento new iniciarConArtista: artista.
-	ubicacion:= VIP new iniciarConTarifa: 2 conLugaresDisponibles: 0.
+    evento := Evento conArtista: artista.
+	ubicacion:= VIP conTarifa: 2 conLugaresDisponibles: 0.
     evento registrarUbicacion: ubicacion  conID: 'VIP1'.
-ubicacion:= VIP new iniciarConTarifa: 3 conLugaresDisponibles: 0.
+ubicacion:= VIP conTarifa: 3 conLugaresDisponibles: 0.
 	evento registrarUbicacion: ubicacion conID: 'VIP2'.
     
     self should: [
@@ -54,12 +54,12 @@ ubicacion:= VIP new iniciarConTarifa: 3 conLugaresDisponibles: 0.
 EventoTest >> testEntradaMasBarataDevuelveElMenorCostoEntreLasUbicacionesDisponibles [
 	| evento artista efectivo costoEsperado |
 	
-	artista := ArtistaNacional new iniciarConTarifa: 100.
+	artista := ArtistaNacional conTarifa: 100.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
-	evento registrarUbicacion: (Campo new iniciarConTarifa: 500) conID: 'Campo1'.
-	evento registrarUbicacion: (Campo new iniciarConTarifa: 100) conID: 'Campo2'.
-	evento registrarUbicacion: (Campo new iniciarConTarifa: 300) conID: 'Campo3'.
+	evento := Evento conArtista: artista.
+	evento registrarUbicacion: (Campo conTarifa: 500) conID: 'Campo1'.
+	evento registrarUbicacion: (Campo conTarifa: 100) conID: 'Campo2'.
+	evento registrarUbicacion: (Campo conTarifa: 300) conID: 'Campo3'.
 
 	
 	costoEsperado := 100 log + 100.
@@ -73,12 +73,12 @@ EventoTest >> testEntradaMasBarataDevuelveElMenorCostoEntreLasUbicacionesDisponi
 EventoTest >> testEntradaMasBarataIgnoraLasUbicacionesSinLugaresDisponibles [
 	| evento artista efectivo costoEsperado |
 	
-	artista := ArtistaNacional new iniciarConTarifa: 100.
+	artista := ArtistaNacional conTarifa: 100.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
-	evento registrarUbicacion: (Campo new iniciarConTarifa: 100) conID: 'Campo'.
+	evento := Evento conArtista: artista.
+	evento registrarUbicacion: (Campo conTarifa: 100) conID: 'Campo'.
 	"No deberia tomarse en cuenta, dado que no tiene lugares disponibles"
-	evento registrarUbicacion: (VIP new iniciarConTarifa: 0 conLugaresDisponibles: 0) conID: 'VIP'.
+	evento registrarUbicacion: (VIP conTarifa: 0 conLugaresDisponibles: 0) conID: 'VIP'.
 	
 	costoEsperado := 100 log + 100.
 	
@@ -91,11 +91,11 @@ EventoTest >> testEntradaMasBarataIgnoraLasUbicacionesSinLugaresDisponibles [
 EventoTest >> testEntradaMasBarataNoReservaLaUbicacionSeleccionada [
 	| evento artista efectivo |
 	
-	artista := ArtistaNacional new iniciarConTarifa: 100.
+	artista := ArtistaNacional conTarifa: 100.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
-	evento registrarUbicacion: (VIP new iniciarConTarifa: 10000 conLugaresDisponibles: 2)  conID: 'VIP2'.
-	evento registrarUbicacion: (VIP new iniciarConTarifa: 100 conLugaresDisponibles: 1)  conID: 'VIP-barata'.
+	evento := Evento conArtista: artista.
+	evento registrarUbicacion: (VIP conTarifa: 10000 conLugaresDisponibles: 2)  conID: 'VIP2'.
+	evento registrarUbicacion: (VIP conTarifa: 100 conLugaresDisponibles: 1)  conID: 'VIP-barata'.
 	evento entradaMasBarataPagandoCon: efectivo.
 	evento entradaMasBarataPagandoCon: efectivo.	
 	
@@ -108,9 +108,9 @@ EventoTest >> testEntradaMasBarataNoReservaLaUbicacionSeleccionada [
 EventoTest >> testEntradaMasBarataSinUbicacionesLanzaNoHayEntradasDisponibles [
     | evento artista efectivo |
     
-    artista := ArtistaNacional new iniciarConTarifa: 0.
+    artista := ArtistaNacional conTarifa: 0.
     efectivo := Efectivo new.
-    evento := Evento new iniciarConArtista: artista.
+    evento := Evento conArtista: artista.
     
     self should: [
         evento entradaMasBarataPagandoCon: efectivo
@@ -121,9 +121,9 @@ EventoTest >> testEntradaMasBarataSinUbicacionesLanzaNoHayEntradasDisponibles [
 EventoTest >> testIntentarCalcularCostoDeUnaUbicacionNoRegistradaLanzaUbicacionNoRegistrada [
 
 	| evento artista efectivo |
-	artista := ArtistaNacional new iniciarConTarifa: 0.
+	artista := ArtistaNacional conTarifa: 0.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
+	evento := Evento conArtista: artista.
 
 	self
 		should: [
@@ -134,12 +134,12 @@ EventoTest >> testIntentarCalcularCostoDeUnaUbicacionNoRegistradaLanzaUbicacionN
 { #category : #tests }
 EventoTest >> testReservarUnaEntradaDevuelveSuCostoYReservaLaUbicacion [
 	| evento artista efectivo costoEsperado costoVip |
-	artista := ArtistaNacional new iniciarConTarifa: 100.
+	artista := ArtistaNacional conTarifa: 100.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
+	evento := Evento conArtista: artista.
 	
 
-	evento registrarUbicacion: (VIP new iniciarConTarifa: 100 conLugaresDisponibles: 2) conID: 'VIP'.
+	evento registrarUbicacion: (VIP conTarifa: 100 conLugaresDisponibles: 2) conID: 'VIP'.
 	costoVip:= 100/2.
 	costoEsperado := 100 log + costoVip.
 	
@@ -158,10 +158,10 @@ EventoTest >> testReservarUnaEntradaDevuelveSuCostoYReservaLaUbicacion [
 { #category : #tests }
 EventoTest >> testReservarUnaEntradaEnUnaUbicacionAgotadaLanzaNoHayLugarDisponible [
 	| evento artista efectivo |
-	artista := ArtistaNacional new iniciarConTarifa: 0.
+	artista := ArtistaNacional conTarifa: 0.
 	efectivo := Efectivo new.
-	evento := Evento new iniciarConArtista: artista.
-	evento registrarUbicacion: (VIP new iniciarConTarifa: 1 conLugaresDisponibles: 0) conID: 'VIP'.
+	evento := Evento conArtista: artista.
+	evento registrarUbicacion: (VIP conTarifa: 1 conLugaresDisponibles: 0) conID: 'VIP'.
 	
 	self should: [
 		evento reservarEntradaEnUbicacion: 'VIP' pagandoCon: efectivo

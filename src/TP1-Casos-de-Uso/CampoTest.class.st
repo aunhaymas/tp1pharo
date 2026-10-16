@@ -8,13 +8,13 @@ Class {
 CampoTest >> testUnCampoRecienCreadoTieneLugarDisponible [
 
 	| campo |
-	campo := Campo new iniciarConTarifa: 0.
+	campo := Campo conTarifa: 0.
 	self assert: campo hayLugarDisponible equals: true
 ]
 
 { #category : #tests }
 CampoTest >> testUnCampoTieneElSiguienteCosto [
 	| campo |
-	campo := Campo new iniciarConTarifa: 27.
+	campo := Campo conTarifa: 27.
 	self assert: campo costo equals: 27.
 ]
