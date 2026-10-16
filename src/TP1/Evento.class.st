@@ -62,17 +62,12 @@ Evento >> costoDeEntradaEnUbicacion: unaUbicacion pagandoCon: metodoDePago [
 
 { #category : #'costo de entrada' }
 Evento >> entradaMasBarataPagandoCon: metodoDePago [
-    | costoMinimo |
-    costoMinimo := Float infinity.
-    ubicaciones keysDo: [ :id |
-        | ubicacion costo |
-        ubicacion := ubicaciones at: id.
-        ubicacion hayLugarDisponible ifTrue: [
-            costo := self costoDeEntradaEnUbicacion: id pagandoCon: metodoDePago.
-            costoMinimo := costoMinimo min: costo.].
-    ].
-	costoMinimo = Float infinity ifTrue: [NoHayEntradasDisponibles signal].
-    ^costoMinimo
+"Metodos iteradores"
+	| ubicacionesDisponibles costos |
+	ubicacionesDisponibles := ubicaciones values select: [ :cadaUbicacion | cadaUbicacion hayLugarDisponible ].
+	ubicacionesDisponibles ifEmpty: [ NoHayEntradasDisponibles signal ].
+	costos := ubicacionesDisponibles collect: [ :cadaUbicacion | metodoDePago aplicarDescuento: (artista costo + cadaUbicacion costo) ].
+	^ costos min
 ]
 
 { #category : #initialization }
